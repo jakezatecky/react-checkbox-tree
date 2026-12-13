@@ -148,7 +148,7 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome'
 | `name`                  | string   | Optional name for the hidden `<input>` element.                                                                     | `undefined`      |
 | `nameAsArray`           | bool     | If true, the hidden `<input>` will encode its values as an array rather than a joined string.                       | `false`          |
 | `nativeCheckboxes`      | bool     | If true, native browser checkboxes will be used instead of pseudo-checkbox icons.                                   | `false`          |
-| `noCascade`             | bool     | If true, toggling a parent node will **not** cascade its check state to its children.                               | `false`          |
+| `noCascade`             | bool     | If true, toggling a node changes only its own check state, leaving its parents and children unchanged.                               | `false`          |
 | `onlyLeafCheckboxes`    | bool     | If true, checkboxes will only be shown for leaf nodes.                                                              | `false`          |
 | `optimisticToggle`      | bool     | If true, toggling a partially-checked node will select all children. If false, it will deselect.                    | `true`           |
 | `preserveUnknownValues` | bool     | If true, `onCheck` and `onExpand` will keep values that are not in `nodes`. Useful when filtering nodes.            | `false`          |
