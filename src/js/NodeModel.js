@@ -133,14 +133,15 @@ class NodeModel {
 
     toggleChecked(node, isChecked, checkModel, noCascade, percolateUpward = true) {
         const flatNode = this.flatNodes[node.value];
+
+        if (flatNode.disabled) {
+            return this;
+        }
+
         const modelHasParents = [CHECK_MODEL.PARENT, CHECK_MODEL.ALL].indexOf(checkModel) > -1;
         const modelHasLeaves = [CHECK_MODEL.LEAF, CHECK_MODEL.ALL].indexOf(checkModel) > -1;
 
         if (flatNode.isLeaf || noCascade) {
-            if (node.disabled) {
-                return this;
-            }
-
             this.toggleNode(node.value, 'checked', isChecked);
         } else {
             // Toggle parent check status if the model tracks this OR if it is an empty parent
