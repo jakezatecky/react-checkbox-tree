@@ -601,6 +601,56 @@ describe('<CheckboxTree />', () => {
                 assert.isTrue(screen.getByLabelText('Europa').disabled);
             });
 
+            for (const [checkModel, expected] of [
+                ['leaf', ['io', 'europa']],
+                ['all', ['sol', 'io', 'europa']],
+            ]) {
+                it(`should keep disabled branches unchanged when toggling a parent in the ${checkModel} model`, async () => {
+                    const nodes = [{
+                        value: 'sol',
+                        label: 'Sol System',
+                        children: [
+                            { value: 'io', label: 'Io' },
+                            {
+                                value: 'jupiter',
+                                label: 'Jupiter',
+                                disabled: true,
+                                children: [
+                                    { value: 'europa', label: 'Europa' },
+                                    { value: 'ganymede', label: 'Ganymede' },
+                                ],
+                            },
+                        ],
+                    }];
+                    let actual;
+                    const onCheck = (checked) => { actual = checked; };
+                    const { rerender } = render(
+                        <CheckboxTree
+                            checkModel={checkModel}
+                            checked={['europa']}
+                            nodes={nodes}
+                            onCheck={onCheck}
+                        />,
+                    );
+                    const user = userEvent.setup();
+
+                    await user.click(screen.getByLabelText('Sol System'));
+                    assert.deepEqual(actual, expected);
+
+                    rerender(
+                        <CheckboxTree
+                            checkModel={checkModel}
+                            checked={actual}
+                            nodes={nodes}
+                            optimisticToggle={false}
+                            onCheck={onCheck}
+                        />,
+                    );
+                    await user.click(screen.getByLabelText('Sol System'));
+                    assert.deepEqual(actual, ['europa']);
+                });
+            }
+
             it('should NOT disable the child nodes when `noCascade` is true', () => {
                 render(
                     <CheckboxTree
