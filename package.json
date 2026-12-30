@@ -91,7 +91,7 @@
     "stylelint": "^17.1.0",
     "stylelint-config-takiyon": "^7.0.0",
     "webpack": "^5.3.2",
-    "webpack-cli": "^7.0.2",
+    "webpack-cli": "^8.0.0",
     "webpack-dev-server": "^6.0.0"
   },
   "dependencies": {
