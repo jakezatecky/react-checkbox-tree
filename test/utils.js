@@ -42,6 +42,17 @@ describe('utils', () => {
 
             assert.deepEqual(expected, expandNodesToLevel(nestedTree, 1));
         });
+
+        it('should expand parents in tree order across sibling branches', () => {
+            const nodes = [
+                { value: 'a', children: [{ value: 'a-1', children: [] }] },
+                { value: 'leaf' },
+                { value: 'b', children: [{ value: 'b-1', children: [] }] },
+            ];
+
+            assert.deepEqual(['a', 'b'], expandNodesToLevel(nodes, 0));
+            assert.deepEqual(['a', 'a-1', 'b', 'b-1'], expandNodesToLevel(nodes, Infinity));
+        });
     });
 
     describe('checkAllNodes', () => {

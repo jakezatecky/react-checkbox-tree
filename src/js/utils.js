@@ -10,20 +10,22 @@ import { CHECK_MODEL } from '#js/constants.js';
  * @returns {Array}
  */
 function expandNodesToLevel(nodes, targetLevel, currentLevel = 0) {
-    if (currentLevel > targetLevel) {
-        return [];
+    const expanded = [];
+
+    function visit(siblings, level) {
+        if (level > targetLevel) {
+            return;
+        }
+
+        siblings.forEach((node) => {
+            if (node.children) {
+                expanded.push(node.value);
+                visit(node.children, level + 1);
+            }
+        });
     }
 
-    let expanded = [];
-    nodes.forEach((node) => {
-        if (node.children) {
-            expanded = [
-                ...expanded,
-                node.value,
-                ...expandNodesToLevel(node.children, targetLevel, currentLevel + 1),
-            ];
-        }
-    });
+    visit(nodes, currentLevel);
 
     return expanded;
 }
